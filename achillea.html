@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Student project of the research group “Mlecz” (Wrocław University of Environmental and Life Sciences): genome size, chlorophyll content and genetic structure of yarrow (Achillea millefolium agg.) along an elevational gradient in the Karkonosze Mountains.">
+  <meta name="author" content="Kamil Konowalik">
+  <meta property="og:title" content="Yarrow in the Karkonosze – student project">
+  <meta property="og:description" content="How does a lowland plant cope with life in the mountains? Genome size, chlorophyll and genetics of Achillea millefolium along a 1000 m elevational gradient.">
+  <meta property="og:image" content="https://kkonowalik.github.io/img/achillea/sampling_map.jpg">
+  <title>Yarrow in the Karkonosze – Achillea student project</title>
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/scrolling-nav.css" rel="stylesheet">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+  <style>
+    .plot-frame { width: 100%; height: 460px; border: 1px solid #dee2e6; border-radius: 4px; }
+    .site-table td:first-child { width: 3em; font-weight: bold; }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand js-scroll-trigger" href="#page-top">Yarrow in the Karkonosze</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#area">Study area</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#results">Results</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#pca">3D plot</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#team">Team &amp; paper</a></li>
+          <li class="nav-item lang-item lang-first"><a class="nav-link" href="index.html">Main site</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-primary text-white" style="padding: 120px 0 60px;">
+    <div class="container text-center">
+      <h1 class="display-5">How does a lowland plant cope with life in the mountains?</h1>
+      <p class="lead mt-3">A project of the Student Research Group of Plant Biologists “Mlecz”<br>
+        Wrocław University of Environmental and Life Sciences</p>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2>About the project</h2>
+          <p class="lead">Common yarrow (<i>Achillea millefolium</i> agg.) is a typical lowland plant of meadows, roadsides and lawns – but in the Karkonosze Mountains it also grows high up, near mountain huts and along tourist trails.</p>
+          <p>We wanted to know how such a <b>synanthropic</b> (human-associated) plant copes after reaching harsh, high-mountain environments. Does its <b>genome size</b> change with elevation? How much <b>chlorophyll</b> do the plants produce? And how are the populations along the slope connected genetically?</p>
+          <p>Yarrow is a polyploid complex: in the study area it includes the tetraploid <i>A. collina</i> (4x) and the hexaploid <i>A. millefolium</i> s.str. (6x). This makes it a good model for asking whether higher ploidy helps plants survive in harsh climates.</p>
+          <p>The project was carried out by students of the “Mlecz” research group and funded by an internal grant of the university for the project “Comparison of lowland and mountainous populations of synanthropic plants in Karkonosze National Park”. Fieldwork was done under a permit from the Karkonosze National Park.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" class="bg-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2>Study area</h2>
+          <p>The Karkonosze (Krkonoše) are the highest range of the Sudetes, with Śnieżka (1,603 m) as their highest peak. The national park receives around <b>2 million visitors a year</b>, which makes it one of the most heavily visited mountain areas in Central Europe – an ideal place to study how people help plants move uphill.</p>
+          <p>We sampled seven sites along a <b>1,000 m elevational gradient</b> on the slopes of Śnieżka, from the town of Karpacz up to the summit:</p>
+          <table class="table table-sm site-table">
+            <tbody>
+              <tr><td>1</td><td>Śnieżka</td><td>1,581–1,587 m</td></tr>
+              <tr><td>2</td><td>Droga Jubileuszowa</td><td>1,453–1,484 m</td></tr>
+              <tr><td>3</td><td>Dom Śląski</td><td>1,373–1,395 m</td></tr>
+              <tr><td>4</td><td>Samotnia &amp; Strzecha Akademicka</td><td>1,202–1,253 m</td></tr>
+              <tr><td>5</td><td>Polana Bronka Czecha</td><td>1,059–1,080 m</td></tr>
+              <tr><td>6</td><td>Karpacz Górny – Dolna Stacja</td><td>800–823 m</td></tr>
+              <tr><td>7</td><td>Karpacz Dolny</td><td>506–550 m</td></tr>
+            </tbody>
+          </table>
+          <figure class="figure-box">
+            <img src="img/achillea/sampling_map.jpg" class="img-fluid" loading="lazy" width="1400" height="1477" alt="Map of the seven sampling sites in the Karkonosze Mountains">
+            <figcaption>Sampling sites (numbered from the highest to the lowest) with trails and buildings. From Olesik et al. (2026), <i>Elementa</i>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</figcaption>
+          </figure>
+          <p>For each plant we measured three things: the <b>DNA content</b> (genome size, by flow cytometry), the <b>chlorophyll content</b> of the leaves, and <b>genetic variation</b> using thousands of SNP markers (DArT-seq; 94 plants, over 100,000 loci).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2>What we found</h2>
+          <ul>
+            <li><b>Genome size and chlorophyll content both decrease with elevation.</b> Plants high in the mountains have smaller genomes and less chlorophyll, partly as a flexible (plastic) response to local conditions, especially temperature and light availability.</li>
+            <li><b>Hexaploids dominate in the mountains</b> (sites 1–6), while the lowest site in Karpacz had only tetraploids. Higher ploidy may help plants survive in a harsh climate.</li>
+            <li><b>Yarrow follows people.</b> Its occurrence was closely linked to tourist infrastructure – trails, roads and mountain huts – which act as corridors for its upward spread and for gene flow between populations.</li>
+            <li>Genetic variation is low overall, but there are signs that the plants are adapting to higher elevations, which may help them cope with changing conditions.</li>
+          </ul>
+          <p>Together, polyploidy, genome downsizing and flexible regulation of photosynthetic pigments seem to be the key mechanisms that let this lowland species persist in the mountains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pca" class="bg-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2>Explore the genetic data in 3D</h2>
+          <p>This interactive plot shows a principal component analysis (PCA) of the SNP data. Each point is one plant, coloured by sampling site (1 – Śnieżka … 7 – Karpacz Dolny). <b>Drag to rotate, scroll to zoom</b>, and click on a site in the legend to hide or show it.</p>
+          <iframe class="plot-frame" src="achillea_3d_pca_plot.html" loading="lazy" title="Interactive 3D PCA plot of Achillea SNP data"></iframe>
+          <p class="small text-muted mt-2">The first three axes explain 4.5%, 2.6% and 2.1% of the genetic variation – a typical result for many SNP markers with low overall differentiation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <h2>Team and publication</h2>
+          <p>The study was carried out by members of the Student Research Group of Plant Biologists “Mlecz” together with researchers from the Wrocław University of Environmental and Life Sciences and Jan Kochanowski University in Kielce: Beata Olesik, Olga Łuczak, Paulina Pacek, Wojciech Godlewski, Jakub Ryczek, Anita Skorus, Jakub Nawrot, Łukasz Pawelec, Kamil Konowalik and Sylwia Wierzcholska.</p>
+          <ul data-badges>
+            <li data-doi="10.1525/elementa.2025.00043">Olesik B., Łuczak O., Pacek P., Godlewski W., Ryczek J., Skorus A., Nawrot J., Pawelec Ł., <b>Konowalik K.</b>, Wierzcholska S., 2026. Changes in chlorophyll content and genome size in synanthropic and natural populations of <i>Achillea millefolium</i> agg. (Asteraceae) along an elevational gradient in the Karkonosze Mts (Central Europe). <i>Elementa: Science of the Anthropocene</i> 14(1): 00043. <a href="https://doi.org/10.1525/elementa.2025.00043" target="_blank">https://doi.org/10.1525/elementa.2025.00043</a> (open access)</li>
+          </ul>
+          <p>All raw data (spatial variables, spectrophotometer measurements and DArT sequencing results) are available on Zenodo: <a href="https://doi.org/10.5281/zenodo.13742246" target="_blank">https://doi.org/10.5281/zenodo.13742246</a>.</p>
+          <p>Interested in joining a student project like this? See the <a href="index.html#Teaching">Teaching</a> section of my website or write to <a href="mailto:kamil.konowalik@upwr.edu.pl">kamil.konowalik@upwr.edu.pl</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 bg-dark">
+    <div class="container">
+      <p class="m-0 text-center text-white">Copyright &copy; Kamil Konowalik 2026. Figures from the cited article are reproduced under its Creative Commons licence.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/scrolling-nav.js"></script>
+  <script src="js/publications-render.js"></script>
+  <script type="text/javascript" src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+  <script type="text/javascript" src="//cdn.plu.mx/widget-popup.js"></script>
+  <script async type="application/javascript" src="https://cdn.scite.ai/badge/scite-badge-latest.min.js"></script>
+  <script src="js/site.js"></script>
+</body>
+
+</html>

@@ -112,3 +112,46 @@ p, a, li {
   margin: 0 !important;
 }
 
+
+/* Links to other language versions in the header greeting */
+.header-intro a {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* Cookie / third-party content notice (js/site.js) */
+.cookie-notice {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1050;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  background: rgba(33, 37, 41, .95);
+  color: #fff;
+  font-size: .85rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cookie-notice span {
+  flex: 1;
+}
+
+/* Figures on project pages */
+.figure-box {
+  margin: 1.5rem 0;
+}
+.figure-box img {
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+}
+.figure-box figcaption {
+  font-size: .85rem;
+  color: #6c757d;
+  margin-top: .4rem;
+}
