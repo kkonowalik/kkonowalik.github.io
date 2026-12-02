@@ -11,6 +11,104 @@ section {
   padding: 150px 0;
 }
 
-mapid 
-{ height: 180px; 
+/* ------------------------------------------------------------------
+   Site-wide custom styles (shared by index.html, index_PL.html,
+   index_CN.html, ... so they only need to be changed in one place)
+   ------------------------------------------------------------------ */
+
+/* Prevent sideways scrolling on narrow screens.
+   NOTE: only set this on <body>. Putting "overflow-x: hidden" together with
+   "height: 100%" on BOTH html and body turns <body> into its own scroll box
+   instead of the window, which broke the menu links (they jumped to random
+   places when you were not at the top of the page). */
+body {
+  overflow-x: hidden;
 }
+
+/* Leave room for the fixed navbar when jumping to a section */
+section[id] {
+  scroll-margin-top: 56px;
+}
+
+/* Ensures all images stay within their boxes */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Header photo: reserve its space before it loads so the page does not jump */
+#welcome-img {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 600px;
+  object-fit: cover;
+}
+
+/* Map container */
+#mapid {
+  width: 100%;
+  max-width: 100%;
+  height: 400px;
+}
+
+/* Force long URLs/DOIs to wrap so they don't push the screen wide */
+p, a, li {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Language switcher in the navbar */
+.navbar .lang-item .nav-link {
+  padding-left: .35rem;
+  padding-right: .35rem;
+  white-space: nowrap;
+}
+.navbar .lang-item.lang-first {
+  margin-left: .5rem;
+  padding-left: .5rem;
+  border-left: 1px solid rgba(255, 255, 255, .25);
+}
+.navbar .lang-item img {
+  height: 1em;
+  vertical-align: -0.1em;
+  margin-right: 3px;
+}
+@media (max-width: 991.98px) {
+  .navbar .lang-item.lang-first {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    margin-top: .5rem;
+    padding-top: .5rem;
+  }
+  .navbar .lang-item {
+    display: inline-block;
+    margin-right: .75rem;
+  }
+}
+
+/* Highlighted project/software links */
+.feature-links .card {
+  height: 100%;
+}
+.feature-links .card-title {
+  font-size: 1.1rem;
+}
+
+/* Row of citation/attention badges under each publication.
+   min-height reserves space so the page doesn't jump while badges load. */
+.pub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 26px;
+  margin: 4px 0 14px;
+}
+.pub-metrics > * {
+  margin: 0 !important;
+}
+
