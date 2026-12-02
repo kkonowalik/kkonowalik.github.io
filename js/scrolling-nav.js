@@ -20,19 +20,20 @@
   // after the page is shown and change its height. So we scroll, wait until
   // the scroll has finished, and then correct the position if the target has
   // moved in the meantime. Any manual scrolling by the visitor stops this.
-  var cancelled = false;
+  var cancelled = false, timer = null;
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {
     window.addEventListener(evt, function() { cancelled = true; }, { passive: true });
   });
 
   function scrollToTarget(el, smooth) {
+    if (timer) clearInterval(timer); // forget any earlier jump still being corrected
     cancelled = false;
     window.scrollTo({ top: targetY(el), behavior: smooth ? 'smooth' : 'auto' });
 
     var lastY = -1, still = 0, corrections = 0, ticks = 0;
-    var timer = setInterval(function() {
+    timer = setInterval(function() {
       ticks++;
-      if (cancelled || ticks > 60) { clearInterval(timer); return; } // max ~6 s
+      if (cancelled || ticks > 60) { clearInterval(timer); timer = null; return; } // max ~6 s
       var y = window.pageYOffset;
       still = (Math.abs(y - lastY) < 1) ? still + 1 : 0;
       lastY = y;
@@ -43,7 +44,7 @@
         still = 0;
         window.scrollTo({ top: targetY(el), behavior: 'auto' });
       } else if (still > 8) {
-        clearInterval(timer); // stable for ~1 s at the right place
+        clearInterval(timer); timer = null; // stable for ~1 s at the right place
       }
     }, 100);
   }
@@ -63,6 +64,12 @@
   // Closes responsive menu when any menu link is clicked
   $('.js-scroll-trigger').on('click', function() {
     $('.navbar-collapse').collapse('hide');
+  });
+
+  // Links elsewhere in the text that change the #address (e.g. <a href="#Species">)
+  window.addEventListener('hashchange', function() {
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) scrollToTarget(el, false);
   });
 
   // If the page was opened with an address like index.html#Publications,
